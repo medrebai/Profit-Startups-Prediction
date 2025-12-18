@@ -1,0 +1,9 @@
+FastAPI
+uvicorn
+pandas
+scikit-learn
+numpy
+scipy
+pydantic
+seaborn
+matplotlib

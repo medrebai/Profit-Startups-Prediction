@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup Profit Predictor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Startup Profit Predictor</h1>
+            <p>Predict your startup's profit based on spending and location</p>
+        </div>
+
+        <!-- Model Selector -->
+        <div class="model-selector">
+            <button class="model-btn active" data-model="full">Full Model</button>
+            <button class="model-btn" data-model="simple">Simple Model (R&D Only)</button>
+        </div>
+
+        <div class="card">
+            <!-- Full Model Form -->
+            <form id="predictionForm" class="model-form active">
+                <h3 class="form-title">Full Model Prediction</h3>
+                <p class="form-description">Uses all variables: R&D, Administration, Marketing, State</p>
+                
+                <div class="form-group">
+                    <label for="rnd">R&D Spend ($)</label>
+                    <input type="number" id="rnd" name="rnd" step="any" min="0" value="130000" required>
+                    <small>Research and Development expenditure</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="admin">Administration ($)</label>
+                    <input type="number" id="admin" name="admin" step="any" min="0" value="140000" required>
+                    <small>Administrative costs</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="marketing">Marketing Spend ($)</label>
+                    <input type="number" id="marketing" name="marketing" step="any" min="0" value="300000" required>
+                    <small>Marketing and advertising budget</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="state">State</label>
+                    <select id="state" name="state" required>
+                        <option value="california">California</option>
+                        <option value="florida" selected>Florida</option>
+                        <option value="newyork">New York</option>
+                    </select>
+                    <small>Business location</small>
+                </div>
+
+                <button type="submit" class="btn-predict">
+                    <span class="btn-text">Predict Profit (Full Model)</span>
+                    <span class="btn-loader" style="display: none;">Predicting...</span>
+                </button>
+            </form>
+
+            <!-- Simple Model Form -->
+            <form id="simplePredictionForm" class="model-form">
+                <h3 class="form-title">Simple Model Prediction</h3>
+                <p class="form-description">Uses only R&D Spend variable</p>
+                
+                <div class="form-group">
+                    <label for="rndSimple">R&D Spend ($)</label>
+                    <input type="number" id="rndSimple" name="rndSimple" step="any" min="0" value="130000" required>
+                    <small>Research and Development expenditure</small>
+                </div>
+
+                <button type="submit" class="btn-predict btn-simple">
+                    <span class="btn-text">Predict Profit (Simple Model)</span>
+                    <span class="btn-loader" style="display: none;">Predicting...</span>
+                </button>
+            </form>
+
+            <div id="result" class="result" style="display: none;">
+                <div class="result-header">
+                    <h2>Predicted Profit</h2>
+                    <span class="model-badge" id="modelBadge">Full Model</span>
+                </div>
+                <div class="result-value">
+                    $<span id="profitValue">0</span>
+                </div>
+                <div class="result-details">
+                    <div class="detail-item">
+                        <span class="detail-label">R&D:</span>
+                        <span class="detail-value" id="resultRnd">$0</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Admin:</span>
+                        <span class="detail-value" id="resultAdmin">$0</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Marketing:</span>
+                        <span class="detail-value" id="resultMarketing">$0</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">State:</span>
+                        <span class="detail-value" id="resultState">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="error" class="error" style="display: none;">
+                <strong>Error:</strong> <span id="errorMessage"></span>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Powered by Machine Learning & FastAPI</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
